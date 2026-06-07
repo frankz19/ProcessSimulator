@@ -23,7 +23,7 @@ void MetricsCollector::recordTick(int currentTime, Process* runningProcess) {
         if (metrics[id].executionTicks == metrics[id].burstTime) {
             metrics[id].completionTime = currentTime;
             metrics[id].turnaroundTime = metrics[id].completionTime - metrics[id].arrivalTime;
-            // Fórmula real de OS: Espera = Total - Ráfaga CPU - Ráfaga I/O
+       
             metrics[id].waitingTime = metrics[id].turnaroundTime - metrics[id].burstTime - metrics[id].blockedTicks;
             completedProcesses++;
         }

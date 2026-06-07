@@ -60,7 +60,7 @@ int main() {
         "Preemptive Priority: Preempts the running process if a higher priority one arrives."
     };
 
-    // CORRECCIÓN 1: Usamos arreglos para evitar sobreescritura de memoria
+
     int quantum = 3;
     int burstRange[2] = {2, 10}; 
     int ioRange[2] = {1, 5};
@@ -73,7 +73,7 @@ int main() {
     float autoRunSpeed = 0.5f; 
     float timeAccumulator = 0.0f;
     
-    // CORRECCIÓN 2: Control global de IDs
+
     int globalProcessId = 1;
 
     std::unique_ptr<SimulationEngine> engine = std::make_unique<SimulationEngine>(std::make_unique<FCFSScheduler>());
@@ -92,7 +92,7 @@ int main() {
         ImGui::Begin("Simulator Control Panel");
         
         ImGui::TextDisabled("Process Generation Parameters");
-        // Ahora pasamos los arreglos correctamente
+   
         ImGui::SliderInt2("Burst Time Range", burstRange, 1, 20);
         ImGui::SliderInt2("I/O Time Range", ioRange, 0, 10);
         ImGui::SliderInt("Max Priority", &maxPriority, 1, 10);
@@ -115,7 +115,7 @@ int main() {
             }
             runningProcess = nullptr;
             isAutoRun = false;
-            globalProcessId = 1; // Reiniciamos los PIDs al cambiar de algoritmo
+            globalProcessId = 1; 
         }
         ImGui::Separator();
         
@@ -127,7 +127,7 @@ int main() {
         }
 
         if (ImGui::Button("Generate Random Process", ImVec2(-1, 30))) {
-            // Usamos los valores de los arreglos respetando mínimo y máximo
+    
             int minB = std::min(burstRange[0], burstRange[1]);
             int maxB = std::max(burstRange[0], burstRange[1]);
             int minI = std::min(ioRange[0], ioRange[1]);
@@ -137,7 +137,7 @@ int main() {
             int arrival = useCurrentTimeForArrival ? engine->getCurrentTime() : manualArrivalTime;
             
             Process newProc = generator.generate(arrival);
-            newProc.id = globalProcessId++; // Asignamos ID correcto secuencial
+            newProc.id = globalProcessId++;
             
             engine->addProcess(newProc);
         }

@@ -26,7 +26,7 @@ public:
     MetricsCollector();
     void recordProcessArrival(const Process& process);
     void recordTick(int currentTime, Process* runningProcess);
-    void recordBlockedTick(int processId); // NUEVO
+    void recordBlockedTick(int processId);
     
     float getCpuUtilization() const;
     float getAverageWaitingTime() const;
