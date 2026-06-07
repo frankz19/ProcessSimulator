@@ -1,0 +1,11 @@
+# Archivos del sistema operativo
+.DS_Store
+*.swp
+
+# Carpetas de compilación
+build/
+cmake-build-*/
+out/
+
+# Archivos de caché y configuración local de ImGui
+imgui.ini
